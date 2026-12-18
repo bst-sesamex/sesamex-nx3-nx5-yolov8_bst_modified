@@ -1,0 +1,52 @@
+schema_version: 1
+name: sesamex-nx3-nx5-yolov8_bst_modified
+display_name: YOLOv8 (BST ReLU Modified)
+version: 1.1.0
+license: MIT
+task: detection-segmentation-pose
+description: BST ReLU-modified YOLOv8n (det/seg/pose) models with stripped DFL decode
+  heads for high-FPS deployment on Black Sesame NX-3000 (A1000) and NX-5000 (C1200).
+platforms:
+- id: a1000
+  board: NX-3000
+  chip: A1000
+- id: c1200
+  board: NX-5000
+  chip: C1200
+compatibility:
+  runtime: libbsnnrt 0.13.x
+  python_bindings: pybsnn 0.2.0+0.13.0
+conversion:
+  readme: conversion/README.md
+  configs:
+    a1000:
+    - conversion/configs/a1000/yolov8n-det_a1000.yaml
+    - conversion/configs/a1000/yolov8n-seg_a1000.yaml
+    - conversion/configs/a1000/yolov8n-pose_a1000.yaml
+    c1200:
+    - conversion/configs/c1200/yolov8n-det_c1200.yaml
+    - conversion/configs/c1200/yolov8n-seg_c1200.yaml
+    - conversion/configs/c1200/yolov8n-pose_c1200.yaml
+models:
+  a1000:
+  - model/a1000/yolov8n-det-a1000
+  - model/a1000/yolov8n-seg-a1000
+  - model/a1000/yolov8n-pose-a1000
+  c1200:
+  - model/c1200/yolov8n-det-c1200
+  - model/c1200/yolov8n-seg-c1200
+  - model/c1200/yolov8n-pose-c1200
+runtime:
+  python:
+    dir: runtime/python
+    demos:
+    - runtime/python/pybsnn_demo.py
+    - runtime/python/pybsnn_seg_demo.py
+    - runtime/python/pybsnn_pose_demo.py
+  cpp:
+    dir: runtime/cpp
+    build_script: runtime/cpp/build.sh
+    run_script: runtime/cpp/run_demo.sh
+evaluator:
+  readme: evaluator/README.md
+test_data: test_data
