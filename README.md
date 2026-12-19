@@ -2,7 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # YOLOv8 (BST ReLU Modified)
 
-High-FPS deployment package of BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8n-seg`, `yolov8n-pose`) for **Black Sesame Kalos A1000 (NX-3000)** and **Aura C1200 (NX-5000)**: quantized BSTNNX 8.3.1 model packages, standalone Python & C++ runtimes, conversion configs, and verified hardware benchmarks.
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
+
+High-FPS deployment package of BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8n-seg`, `yolov8n-pose`): quantized BSTNNX 8.3.1 model packages, standalone Python & C++ runtimes, conversion configs, and verified hardware benchmarks.
 
 ## Overview
 
@@ -14,7 +16,7 @@ High-FPS deployment package of BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8
 
 Each package runs with random inputs and batch size 1. After one warm-up, a monotonic clock on the board measures only `bsnn_run` and `bsnn_wait`. Input copies, explicit memory synchronization and CPU pre- and post-processing are excluded. Each of three rounds averages N calls. The reported latency is the median of the three round means. Equivalent FPS is 1000 divided by latency in milliseconds.
 
-| Model | Packages | NX-3 A1000 (ms / equivalent FPS) | NX-5 C1200 (ms / equivalent FPS) |
+| Model | Packages | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `yolov8n-det` | 1 | 4.395 / 227.53 ([1](benchmarks/a1000/yolov8n-det-a1000/performance.md)) | 2.335 / 428.25 ([1](benchmarks/c1200/yolov8n-det-c1200/performance.md)) |
 | `yolov8n-pose` | 1 | 4.416 / 226.46 ([1](benchmarks/a1000/yolov8n-pose-a1000/performance.md)) | 2.286 / 437.40 ([1](benchmarks/c1200/yolov8n-pose-c1200/performance.md)) |
@@ -41,7 +43,7 @@ sesamex-nx3-nx5-yolov8_bst_modified/
 ├── LICENSE                         # MIT License
 ├── manifest.yaml                   # Package metadata
 ├── README.md / README_cn.md        # Bilingual overview
-├── conversion/                     # ONNX assets & BSTNNX 8.3.1 A1000/C1200 configs
+├── conversion/                     # ONNX assets & BSTNNX 8.3.1 NX-3000-D008-M/NX-5000-D016-M configs
 ├── evaluator/                      # Verified hardware benchmarks & COCO accuracy
 ├── model/                          # 5-file INT8 packages for a1000/ and c1200/
 ├── runtime/
@@ -53,7 +55,7 @@ sesamex-nx3-nx5-yolov8_bst_modified/
 
 ## Quick start
 
-Copy the repository to the target board with its directory structure and executable permissions intact. Use A1000 for Kalos and C1200 for Aura. The board needs libbsnnrt 0.13.0. The Python examples also require PyBSNN for the installed image, NumPy and OpenCV. Run each example separately from the repository root on the board.
+Copy the repository to the target board with its directory structure and executable permissions intact. Use `a1000` for NX-3000-D008-M and `c1200` for NX-5000-D016-M. The board needs libbsnnrt 0.13.0. The Python examples also require PyBSNN for the installed image, NumPy and OpenCV. Run each example separately from the repository root on the board.
 
 ### Python
 
@@ -76,9 +78,9 @@ Skip compilation when using the supplied binaries. The launcher selects the pack
 From the repository root in the SDK container supplied for the target board, choose one command for that platform.
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
-# Kalos A1000
+# NX-3000-D008-M
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
 ```
 

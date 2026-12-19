@@ -4,7 +4,7 @@ English | [简体中文](./README_cn.md)
 
 See [current performance](../README.md) and [the per-package protocol](../evaluator/README.md). The following demo measurements are separate references. Accuracy results are from earlier evaluations. This benchmark measured performance only. The demo uses a median of individual calls. Its end-to-end figure sums preprocessing, run + wait and postprocessing, excluding internal input copies and explicit synchronization.
 
-Pre-compiled BSTNNX 8.3.1 INT8 model packages for **Aura C1200 (`C1200`)** and **Kalos A1000 (`A1000B0`)**. Every package uses the standard 5-file layout (`weights.bin`, `<variant>.meta`, `<variant>.sdag.bin`, `<variant>.ModelGraph.bin`, `<variant>.ModelGraph.bin.txt`).
+Pre-compiled BSTNNX 8.3.1 INT8 model packages for **NX-5000-D016-M** and **NX-3000-D008-M**. Every package uses the standard 5-file layout (`weights.bin`, `<variant>.meta`, `<variant>.sdag.bin`, `<variant>.ModelGraph.bin`, `<variant>.ModelGraph.bin.txt`).
 
 ## 1. Directory Layout
 

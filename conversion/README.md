@@ -4,7 +4,7 @@ English | [简体中文](./README_cn.md)
 
 Multi-scale heads use `[1,C,H,W]` with spatial sizes 80×80, 40×40 and 20×20. The mask prototype has shape `[1,32,160,160]`.
 
-Quantization and compilation guide for BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8n-seg`, `yolov8n-pose`) targeting **Black Sesame Kalos A1000 (`A1000B0`)** and **Aura C1200 (`C1200`)** with **BSTNNX 8.3.1**.
+Quantization and compilation guide for BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8n-seg`, `yolov8n-pose`) targeting **SesameX NX-3000-D008-M** and **NX-5000-D016-M** with **BSTNNX 8.3.1**.
 
 ## 1. Key Architectural Modifications vs Official YOLOv8
 
@@ -29,12 +29,12 @@ Prepare 50 representative COCO `val2017` images letterboxed to `640×640` (pad v
 Run inside the `bsnn_tools:8.3.1` Docker container from the `conversion/` directory:
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 bstnnx_run --config ./configs/c1200/yolov8n-det_c1200.yaml --result_dir ./output/yolov8n-det-c1200
 bstnnx_run --config ./configs/c1200/yolov8n-seg_c1200.yaml --result_dir ./output/yolov8n-seg-c1200
 bstnnx_run --config ./configs/c1200/yolov8n-pose_c1200.yaml --result_dir ./output/yolov8n-pose-c1200
 
-# Kalos A1000
+# NX-3000-D008-M
 bstnnx_run --config ./configs/a1000/yolov8n-det_a1000.yaml --result_dir ./output/yolov8n-det-a1000
 bstnnx_run --config ./configs/a1000/yolov8n-seg_a1000.yaml --result_dir ./output/yolov8n-seg-a1000
 bstnnx_run --config ./configs/a1000/yolov8n-pose_a1000.yaml --result_dir ./output/yolov8n-pose-a1000
@@ -42,7 +42,7 @@ bstnnx_run --config ./configs/a1000/yolov8n-pose_a1000.yaml --result_dir ./outpu
 
 ### Configuration Index
 
-| Variant | Kalos A1000 (`A1000B0`) | Aura C1200 (`C1200`) |
+| Variant | NX-3000-D008-M | NX-5000-D016-M |
 |---|---|---|
 | `yolov8n-det` | [yolov8n-det_a1000.yaml](./configs/a1000/yolov8n-det_a1000.yaml) | [yolov8n-det_c1200.yaml](./configs/c1200/yolov8n-det_c1200.yaml) |
 | `yolov8n-seg` | [yolov8n-seg_a1000.yaml](./configs/a1000/yolov8n-seg_a1000.yaml) | [yolov8n-seg_c1200.yaml](./configs/c1200/yolov8n-seg_c1200.yaml) |

@@ -4,18 +4,18 @@ English | [简体中文](./README_cn.md)
 
 Use the SDK container supplied for the target platform. Run platform examples separately, starting in a fresh shell at the repository root and loading only the target SDK environment.
 
-Standalone C++ inference and benchmark runtime for BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8n-seg`, `yolov8n-pose`) on **Black Sesame Kalos A1000 (NX-3000)** and **Aura C1200 (NX-5000)**.
+Standalone C++ inference and benchmark runtime for BST ReLU-modified YOLOv8n (`yolov8n-det`, `yolov8n-seg`, `yolov8n-pose`) on **SesameX NX-3000-D008-M** and **NX-5000-D016-M**.
 
 ## 1. Cross-Compilation
 
 Cross-compile inside the target SDK Docker container (prebuilt AArch64 binaries are already included under `../prebuild/`):
 
 ```bash
-# Aura C1200 (inside hanhai-sdk-manager C1200 container)
+# NX-5000-D016-M (inside hanhai-sdk-manager C1200 container)
 ./build.sh c1200
 # -> ../prebuild/yolov8_bst_modified-c1200
 
-# Kalos A1000 (inside hanhai-sdk-manager A1000 container)
+# NX-3000-D008-M (inside hanhai-sdk-manager A1000 container)
 ./build.sh a1000
 # -> ../prebuild/yolov8_bst_modified-a1000
 ```

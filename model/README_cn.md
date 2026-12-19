@@ -4,7 +4,7 @@
 
 本版 [统一测速结果](../README_cn.md) 与 [分包计时方法](../evaluator/README_cn.md) 使用同一测试流程。以下运行示例和历史测量仅作单独参考。精度数据沿用此前的评测结果，本轮仅测试性能。原示例采用单次样本中位数。原端到端值为预处理、run + wait 和后处理分项和，不含内部输入复制及显式同步。
 
-面向 **Aura C1200（`C1200`）** 与 **Kalos A1000（`A1000B0`）** 的 BSTNNX 8.3.1 INT8 预编译模型包。所有模型包均采用标准 5 文件结构（`weights.bin`、`<variant>.meta`、`<variant>.sdag.bin`、`<variant>.ModelGraph.bin`、`<variant>.ModelGraph.bin.txt`）。
+面向 **NX-5000-D016-M** 与 **NX-3000-D008-M** 的 BSTNNX 8.3.1 INT8 预编译模型包。所有模型包均采用标准 5 文件结构（`weights.bin`、`<variant>.meta`、`<variant>.sdag.bin`、`<variant>.ModelGraph.bin`、`<variant>.ModelGraph.bin.txt`）。
 
 ## 1. 目录结构
 

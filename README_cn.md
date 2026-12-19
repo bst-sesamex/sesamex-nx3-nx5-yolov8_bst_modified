@@ -2,7 +2,9 @@
 
 # YOLOv8（BST ReLU 修改版）
 
-面向 **黑芝麻智能 Kalos A1000（NX-3000）** 与 **Aura C1200（NX-5000）** 的高帧率 BST ReLU 修改版 YOLOv8n（`yolov8n-det`、`yolov8n-seg`、`yolov8n-pose`）完整部署包：包含 BSTNNX 8.3.1 量化模型包、独立 Python/C++ 运行时、量化配置文件以及实测板端基准与精度报告。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
+
+高帧率 BST ReLU 修改版 YOLOv8n（`yolov8n-det`、`yolov8n-seg`、`yolov8n-pose`）完整部署包：包含 BSTNNX 8.3.1 量化模型包、独立 Python/C++ 运行时、量化配置文件以及实测板端基准与精度报告。
 
 ## 概述
 
@@ -14,7 +16,7 @@
 
 每个模型包使用随机输入，batch 为 1。首次预热后，在板端用单调时钟仅测量 `bsnn_run` 和 `bsnn_wait`，不计输入复制、显式内存同步及 CPU 前后处理。每轮执行 N 次并计算平均时延，取 3 轮平均时延的中位数。折算 FPS 为 1000 除以时延（毫秒）。
 
-| 模型 | 包数 | NX-3 A1000（ms / 折算 FPS） | NX-5 C1200（ms / 折算 FPS） |
+| 模型 | 包数 | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `yolov8n-det` | 1 | 4.395 / 227.53 ([1](benchmarks/a1000/yolov8n-det-a1000/performance.md)) | 2.335 / 428.25 ([1](benchmarks/c1200/yolov8n-det-c1200/performance.md)) |
 | `yolov8n-pose` | 1 | 4.416 / 226.46 ([1](benchmarks/a1000/yolov8n-pose-a1000/performance.md)) | 2.286 / 437.40 ([1](benchmarks/c1200/yolov8n-pose-c1200/performance.md)) |
@@ -41,7 +43,7 @@ sesamex-nx3-nx5-yolov8_bst_modified/
 ├── LICENSE                         # MIT 许可证
 ├── manifest.yaml                   # 包元数据清单
 ├── README.md / README_cn.md        # 中英双语说明
-├── conversion/                     # ONNX 资产与 BSTNNX 8.3.1 A1000/C1200 量化配置
+├── conversion/                     # ONNX 资产与 BSTNNX 8.3.1 NX-3000-D008-M/NX-5000-D016-M 量化配置
 ├── evaluator/                      # 板端实测基准与 COCO 精度报告
 ├── model/                          # a1000/ 与 c1200/ 5 文件 INT8 模型包
 ├── runtime/
@@ -53,7 +55,7 @@ sesamex-nx3-nx5-yolov8_bst_modified/
 
 ## 快速开始
 
-将完整仓库复制到目标板并保留目录结构和执行权限。Kalos 使用 A1000，Aura 使用 C1200。板端需安装 libbsnnrt 0.13.0。Python 示例还需要与系统镜像匹配的 PyBSNN、NumPy 和 OpenCV。以下命令在板端仓库根目录分别执行，任选所需示例。
+将完整仓库复制到目标板并保留目录结构和执行权限。NX-3000-D008-M 使用 `a1000`，NX-5000-D016-M 使用 `c1200`。板端需安装 libbsnnrt 0.13.0。Python 示例还需要与系统镜像匹配的 PyBSNN、NumPy 和 OpenCV。以下命令在板端仓库根目录分别执行，任选所需示例。
 
 ### Python
 
@@ -76,9 +78,9 @@ sesamex-nx3-nx5-yolov8_bst_modified/
 在目标板配套的 SDK 容器内，从仓库根目录选择对应平台的一条命令。
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
-# Kalos A1000
+# NX-3000-D008-M
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
 ```
 

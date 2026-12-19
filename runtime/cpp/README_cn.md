@@ -4,18 +4,18 @@
 
 主机编译请使用目标平台配套的 SDK 容器。以下各平台示例独立执行。在新终端中从仓库根目录开始，按目标平台加载一个 SDK 环境。
 
-面向 **黑芝麻智能 Kalos A1000（NX-3000）** 与 **Aura C1200（NX-5000）** 的 BST ReLU 修改版 YOLOv8n（`yolov8n-det`、`yolov8n-seg`、`yolov8n-pose`）独立 C++ 推理与基准测试运行时。
+面向 **SesameX NX-3000-D008-M** 与 **NX-5000-D016-M** 的 BST ReLU 修改版 YOLOv8n（`yolov8n-det`、`yolov8n-seg`、`yolov8n-pose`）独立 C++ 推理与基准测试运行时。
 
 ## 1. 交叉编译
 
 在对应平台的 SDK 容器中执行交叉编译（`../prebuild/` 下已包含验证通过的 AArch64 预编译产物）：
 
 ```bash
-# Aura C1200（在 C1200 SDK 容器中运行）
+# NX-5000-D016-M（在 C1200 SDK 容器中运行）
 ./build.sh c1200
 # -> ../prebuild/yolov8_bst_modified-c1200
 
-# Kalos A1000（在 A1000 SDK 容器中运行）
+# NX-3000-D008-M（在 A1000 SDK 容器中运行）
 ./build.sh a1000
 # -> ../prebuild/yolov8_bst_modified-a1000
 ```

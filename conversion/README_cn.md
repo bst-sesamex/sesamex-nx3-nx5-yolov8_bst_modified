@@ -4,7 +4,7 @@
 
 多尺度头采用 `[1,C,H,W]`，三个 `H×W` 分别为 80×80、40×40、20×20。分割原型为 `[1,32,160,160]`。
 
-面向 **黑芝麻智能 Kalos A1000（`A1000B0`）** 与 **Aura C1200（`C1200`）** 平台的 BST ReLU 修改版 YOLOv8n（`yolov8n-det`、`yolov8n-seg`、`yolov8n-pose`）量化与编译指南（工具链：**BSTNNX 8.3.1**）。
+面向 **SesameX NX-3000-D008-M** 与 **NX-5000-D016-M** 平台的 BST ReLU 修改版 YOLOv8n（`yolov8n-det`、`yolov8n-seg`、`yolov8n-pose`）量化与编译指南（工具链：**BSTNNX 8.3.1**）。
 
 ## 1. 相对官方 YOLOv8 的关键结构改造
 
@@ -29,12 +29,12 @@
 在 `bsnn_tools:8.3.1` Docker 容器中进入 `conversion/` 目录执行：
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 bstnnx_run --config ./configs/c1200/yolov8n-det_c1200.yaml --result_dir ./output/yolov8n-det-c1200
 bstnnx_run --config ./configs/c1200/yolov8n-seg_c1200.yaml --result_dir ./output/yolov8n-seg-c1200
 bstnnx_run --config ./configs/c1200/yolov8n-pose_c1200.yaml --result_dir ./output/yolov8n-pose-c1200
 
-# Kalos A1000
+# NX-3000-D008-M
 bstnnx_run --config ./configs/a1000/yolov8n-det_a1000.yaml --result_dir ./output/yolov8n-det-a1000
 bstnnx_run --config ./configs/a1000/yolov8n-seg_a1000.yaml --result_dir ./output/yolov8n-seg-a1000
 bstnnx_run --config ./configs/a1000/yolov8n-pose_a1000.yaml --result_dir ./output/yolov8n-pose-a1000
@@ -42,7 +42,7 @@ bstnnx_run --config ./configs/a1000/yolov8n-pose_a1000.yaml --result_dir ./outpu
 
 ### 配置文件索引
 
-| 变体 | Kalos A1000（`A1000B0`） | Aura C1200（`C1200`） |
+| 变体 | NX-3000-D008-M | NX-5000-D016-M |
 |---|---|---|
 | `yolov8n-det` | [yolov8n-det_a1000.yaml](./configs/a1000/yolov8n-det_a1000.yaml) | [yolov8n-det_c1200.yaml](./configs/c1200/yolov8n-det_c1200.yaml) |
 | `yolov8n-seg` | [yolov8n-seg_a1000.yaml](./configs/a1000/yolov8n-seg_a1000.yaml) | [yolov8n-seg_c1200.yaml](./configs/c1200/yolov8n-seg_c1200.yaml) |
